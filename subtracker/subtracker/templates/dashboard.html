@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dashboard • SubTracker{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Your Subscriptions</h1>
+    <p class="muted">Track renewals at a glance.</p>
+  </div>
+  <a href="{{ url_for('add_subscription') }}" class="btn btn-primary">+ Add Subscription</a>
+</div>
+
+<div class="stats-grid">
+  <div class="stat"><span class="stat-label">Total</span><span class="stat-value">{{ stats.total }}</span></div>
+  <div class="stat"><span class="stat-label">Monthly Cost</span><span class="stat-value">₹{{ '%.2f'|format(stats.monthly_cost) }}</span></div>
+  <div class="stat"><span class="stat-label">Annual Cost</span><span class="stat-value">₹{{ '%.2f'|format(stats.annual_cost) }}</span></div>
+  <div class="stat stat-warn"><span class="stat-label">Upcoming</span><span class="stat-value">{{ stats.upcoming }}</span></div>
+  <div class="stat stat-danger"><span class="stat-label">Expired</span><span class="stat-value">{{ stats.expired }}</span></div>
+</div>
+
+{% if subs %}
+<div class="card-grid">
+  {% for s in subs %}
+  <div class="sub-card
+    {% if s.alert == 'Upcoming' %}card-upcoming{% elif s.alert == 'Expired' %}card-expired{% endif %}">
+    <div class="sub-card-top">
+      <h3>{{ s.service }}</h3>
+      {% if s.alert == 'Upcoming' %}
+        <span class="badge badge-orange">UPCOMING RENEWAL</span>
+      {% elif s.alert == 'Expired' %}
+        <span class="badge badge-red">RENEW NOW</span>
+      {% else %}
+        <span class="badge badge-green">ACTIVE</span>
+      {% endif %}
+    </div>
+    <div class="sub-cost">₹{{ '%.2f'|format(s.cost) }} <span class="muted">/ {{ s.period }}</span></div>
+    <div class="sub-meta">
+      <div>📅 Renews: <strong>{{ s.renewal_date }}</strong></div>
+      <div class="countdown">
+        {% if s.days_left is none %}—
+        {% elif s.days_left < 0 %}Expired {{ -s.days_left }} day(s) ago
+        {% elif s.days_left == 0 %}Renews today
+        {% else %}Renews in {{ s.days_left }} day(s)
+        {% endif %}
+      </div>
+    </div>
+    <form method="post" action="{{ url_for('delete_subscription', sub_id=s.id) }}"
+          onsubmit="return confirm('Remove {{ s.service }}?');">
+      <button class="btn btn-ghost" type="submit">Delete</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+  <h2>No subscriptions yet</h2>
+  <p class="muted">Add your first subscription to start tracking renewals.</p>
+  <a href="{{ url_for('add_subscription') }}" class="btn btn-primary">+ Add Subscription</a>
+</div>
+{% endif %}
+{% endblock %}

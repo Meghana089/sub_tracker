@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "email": "admin@example.com",
+      "password": "scrypt:32768:8:1$PclvDR0eWXg0jGgd$97fad91acb2ca6558d6972a684931165fe08a00ce155f3fc9eeef96e89ca971026dc99e38ae2470f38cb1bdfa3cba350774855c86d346992a0162f17568758bc",
+      "role": "admin"
+    }
+  ]
+}

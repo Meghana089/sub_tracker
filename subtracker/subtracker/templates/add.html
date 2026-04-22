@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Add Subscription • SubTracker{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <h1>Add Subscription</h1>
+  <form method="post" class="form">
+    <label>Service Name
+      <input type="text" name="service" required placeholder="Netflix, Spotify..." />
+    </label>
+    <label>Cost (₹)
+      <input type="number" name="cost" step="0.01" min="0" required placeholder="649" />
+    </label>
+    <label>Billing Period
+      <select name="period">
+        <option value="Monthly">Monthly</option>
+        <option value="Annual">Annual</option>
+      </select>
+    </label>
+    <label>Renewal Date
+      <input type="date" name="renewal_date" required />
+    </label>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-ghost center">Cancel</a>
+  </form>
+</div>
+{% endblock %}
